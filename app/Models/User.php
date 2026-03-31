@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Models;
+
+// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
+
+class User extends Authenticatable
+{
+    use HasApiTokens, HasFactory, Notifiable;
+  use Notifiable;
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+        'img'
+    ];
+
+    /**
+     * The attributes that should be hidden for serialization.
+     *
+     * @var array<int, string>
+     */
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+    ];
+
+    //     public function enrollments()
+    // {
+    //     return $this->hasMany( Indrolements::class);
+    // }
+
+    public function cart()
+{
+    return $this->hasMany(Cart::class, 'user_id');
+}
+public function orders()
+{
+    return $this->hasMany(Order::class, 'user_id');
+}
+public function uploadedPdfs()
+{
+    return $this->hasMany(UploadedPdf::class, 'user_id');
+}
+public function enrollments()
+{
+    return $this->hasMany(Indrolements::class, 'student_id');
+}
+public function pdfUploads()
+{
+    return $this->hasMany(UploadedPdf::class, 'session_id');
+}
+    public function activity()
+    {
+        return $this->hasOne(UserActivity::class, 'user_id');
+    }
+
+
+}
